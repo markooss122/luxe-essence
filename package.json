@@ -1,0 +1,14 @@
+{
+  "name": "cv-marcos",
+  "version": "1.0.0",
+  "description": "CV de Marcos Alcega — generado desde HTML/CSS a PDF con Puppeteer.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "pdf": "node scripts/pdf.mjs",
+    "preview": "node scripts/preview.mjs"
+  },
+  "dependencies": {
+    "puppeteer": "^25.0.4"
+  }
+}

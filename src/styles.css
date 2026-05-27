@@ -1,0 +1,136 @@
+/* ============================================================
+   CV de Marcos Alcega — hoja de estilos
+   Diseño: una página, A4, limpio y apto para ATS.
+   ============================================================ */
+
+@page {
+  size: A4;
+  margin: 13mm 15mm;
+}
+
+:root {
+  --ink: #1f2933;          /* texto principal */
+  --muted: #5b6770;        /* texto secundario */
+  --accent: #2563eb;       /* color de acento */
+  --line: #d9dee3;         /* líneas / separadores */
+  --bg-soft: #f3f5f7;      /* fondos suaves (chips) */
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  font-family: "Segoe UI", "Inter", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  font-size: 10.2pt;
+  line-height: 1.42;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* En pantalla (preview) simulamos la hoja A4 */
+@media screen {
+  body {
+    background: #e5e8eb;
+    padding: 24px 0;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 13mm 15mm;
+    background: #fff;
+    box-shadow: 0 4px 24px rgba(0,0,0,.12);
+  }
+}
+
+a { color: var(--accent); text-decoration: none; }
+
+/* ---------- Cabecera ---------- */
+.header { border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 14px; }
+.name {
+  font-size: 25pt;
+  font-weight: 700;
+  letter-spacing: .3px;
+  margin: 0;
+  line-height: 1.05;
+}
+.role {
+  font-size: 11.5pt;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 3px 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+.contact {
+  font-size: 9pt;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.contact span { white-space: nowrap; }
+.contact a { color: var(--muted); }
+
+/* ---------- Secciones ---------- */
+section { margin-bottom: 13px; }
+.section-title {
+  font-size: 9.5pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent);
+  margin: 0 0 8px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--line);
+}
+
+.summary { margin: 0; text-align: justify; }
+
+/* ---------- Entradas (experiencia / formación / proyectos) ---------- */
+.entry { margin-bottom: 10px; }
+.entry:last-child { margin-bottom: 0; }
+.entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.entry-title { font-weight: 700; font-size: 10.5pt; }
+.entry-org { font-weight: 600; color: var(--accent); }
+.entry-meta { color: var(--muted); font-size: 9pt; white-space: nowrap; }
+.entry ul { margin: 4px 0 0; padding-left: 16px; }
+.entry li { margin-bottom: 2px; }
+.entry-sub { color: var(--muted); font-size: 9pt; margin-top: 1px; }
+
+/* ---------- Habilidades ---------- */
+.skills-grid { display: grid; grid-template-columns: max-content 1fr; gap: 5px 12px; }
+.skills-grid dt { font-weight: 700; color: var(--ink); }
+.skills-grid dd { margin: 0; color: var(--muted); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1.5px 7px;
+  font-size: 8.8pt;
+  color: var(--ink);
+}
+
+/* ---------- Idiomas ---------- */
+.langs { display: flex; gap: 28px; }
+.langs .lang b { display: block; }
+.langs .lang span { color: var(--muted); font-size: 9pt; }
+
+/* ---------- Placeholder pendiente de rellenar ---------- */
+.ph {
+  background: #fff3bf;
+  border-bottom: 1px dashed #d6a800;
+  padding: 0 2px;
+}
+@media print {
+  /* En el PDF final quitaremos esto, pero de momento ayuda a ver lo que falta */
+}
